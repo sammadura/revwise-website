@@ -46,7 +46,15 @@ export default async function OpengraphImage() {
           fontFamily: fonts.length > 0 ? 'Geist' : 'sans-serif',
         }}
       >
-        <div style={{ display: 'flex', fontSize: 44, fontWeight: 600, letterSpacing: '-0.03em' }}>RevWise</div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 16, fontSize: 44, fontWeight: 600, letterSpacing: '-0.03em' }}>
+          <svg viewBox="0 0 100 83" width="46" height="38" xmlns="http://www.w3.org/2000/svg">
+            <path
+              fill="#111111"
+              d="M0 0H73C92 0 100 9 100 21.5C100 38.5 88 49 72.1 51.9L89.2 83H56.8L40.5 51.9C36.5 44 31 39.2 20.5 37.8H60.5C68.5 37.8 71.2 32.5 71.2 25C71.2 19 67.8 16.8 60.5 15.2L0 0Z"
+            />
+          </svg>
+          <span>RevWise</span>
+        </div>
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <div style={{ display: 'flex', fontSize: 22, fontWeight: 500, letterSpacing: '0.06em', color: '#555553' }}>
             {EYEBROW}
