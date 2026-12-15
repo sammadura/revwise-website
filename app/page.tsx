@@ -36,11 +36,11 @@ export default function Home() {
         <div className="wrap hero-grid">
           <div className="hero-copy">
             <p className="meta">For independent flower shops</p>
-            <h1>More Google reviews for your flower shop - without asking.</h1>
+            <h1>More orders direct from your customers, fewer through wire services.</h1>
             <p className="lede">
               After every delivery, your customer gets a polite text and email from your shop asking for a Google
-              review. Sympathy orders are skipped automatically. I set it up with you on a 10-minute call using the
-              order emails you already get.
+              review. More reviews give the next person a reason to order from you directly. Sympathy orders are
+              skipped automatically. I set it up with you on a 10-minute call using the order emails you already get.
             </p>
             <a className="btn" href="#start">
               Get set up in 10 minutes
@@ -232,8 +232,8 @@ export default function Home() {
             <p className="meta">Founder</p>
             <h2 className="founder-name">Sam Madura</h2>
             <p>
-              I started RevWise to get independent flower shops more Google reviews from the customers they already
-              have. RevWise is based in New York. Reach me directly at <Phone /> or{' '}
+              I started RevWise to get independent flower shops more orders direct from their customers, not through
+              wire services that take a cut. RevWise is based in Astoria, New York. Reach me directly at <Phone /> or{' '}
               <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
             </p>
           </div>
