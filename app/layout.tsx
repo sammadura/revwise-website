@@ -1,92 +1,85 @@
-import type { Metadata } from 'next';
-import localFont from 'next/font/local';
-import { Fraunces } from 'next/font/google';
+import type { Metadata, Viewport } from 'next';
+import { Geist, Geist_Mono } from 'next/font/google';
 import Script from 'next/script';
 import './globals.css';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import MetaPixel from '@/components/MetaPixel';
 import { Analytics } from '@vercel/analytics/next';
+import { EMAIL, PHONE_TEL, PRICE_MONTHLY } from '@/lib/offer';
 
-const satoshi = localFont({
-  src: '../public/fonts/Satoshi-Variable.woff2',
-  variable: '--font-satoshi',
-  display: 'swap',
-  weight: '300 900',
-});
-
-// Display serif for headings — self-hosted at build time by next/font.
-const fraunces = Fraunces({
+// Both faces are fetched once at build time and served from this site.
+const fontUi = Geist({
   subsets: ['latin'],
-  variable: '--font-fraunces',
+  variable: '--font-ui',
   display: 'swap',
-  axes: ['opsz'],
 });
+
+const fontMono = Geist_Mono({
+  subsets: ['latin'],
+  variable: '--font-mono',
+  display: 'swap',
+});
+
+const TITLE = 'RevWise - More Google reviews for your flower shop';
+const DESCRIPTION =
+  'After every delivery, your customer gets a polite text and email from your shop asking for a Google review. Sympathy orders are skipped. $99 a month, month-to-month, set up with you on a 10-minute call.';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://getrevwise.com'),
-  title: 'RevWise — Google Review Automation for Flower Shops',
-  description: 'RevWise asks your customers for a Google review after every order, automatically. Built for florists. One-step setup: copy your shop address. Free.',
-  keywords: 'florist Google reviews, flower shop reviews, review automation for florists, florist marketing, Google reviews for flower shops',
-  authors: [{ name: 'RevWise' }],
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
+  title: TITLE,
+  description: DESCRIPTION,
+  authors: [{ name: 'Sam Madura' }],
+  robots: { index: true, follow: true },
   openGraph: {
-    title: 'RevWise — Google Review Automation for Flower Shops',
-    description: 'RevWise asks your customers for a Google review after every order, automatically. Built for florists. Free. Copy your shop address to start.',
+    title: TITLE,
+    description: DESCRIPTION,
     type: 'website',
     url: 'https://getrevwise.com',
     siteName: 'RevWise',
     locale: 'en_US',
-    images: [
-      {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'RevWise — Google review automation for flower shops',
-      },
-    ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'RevWise — Google Review Automation for Flower Shops',
-    description: 'Automatic Google review requests for florists. Free. One-step setup.',
-    images: ['/og-image.png'],
+    title: TITLE,
+    description: DESCRIPTION,
   },
 };
 
-// JSON-LD Structured Data
+export const viewport: Viewport = {
+  themeColor: '#ffffff',
+  colorScheme: 'light',
+};
+
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  name: 'RevWise',
-  applicationCategory: 'BusinessApplication',
-  description: 'Automatic Google review requests for flower shops — texts customers after every order and turns them into Google reviews.',
+  '@type': 'Service',
+  name: 'Google review requests for flower shops',
+  description: DESCRIPTION,
   url: 'https://getrevwise.com',
-  operatingSystem: 'Web',
-  audience: {
-    '@type': 'Audience',
-    audienceType: 'Florists',
-  },
-  offers: {
-    '@type': 'Offer',
-    price: '0',
-    priceCurrency: 'USD',
-    description: 'Free. No card.',
-  },
+  areaServed: 'US',
+  audience: { '@type': 'BusinessAudience', audienceType: 'Independent flower shops' },
   provider: {
     '@type': 'Organization',
     name: 'RevWise',
+    legalName: 'REVWISE LLC',
     url: 'https://getrevwise.com',
+    email: EMAIL,
+    telephone: PHONE_TEL,
+    founder: { '@type': 'Person', name: 'Sam Madura' },
+    address: { '@type': 'PostalAddress', addressLocality: 'New York', addressRegion: 'NY', addressCountry: 'US' },
+  },
+  offers: {
+    '@type': 'Offer',
+    price: String(PRICE_MONTHLY),
+    priceCurrency: 'USD',
+    url: 'https://getrevwise.com/#pricing',
+    priceSpecification: {
+      '@type': 'UnitPriceSpecification',
+      price: String(PRICE_MONTHLY),
+      priceCurrency: 'USD',
+      unitText: 'month',
+    },
   },
 };
 
@@ -96,18 +89,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${fontUi.variable} ${fontMono.variable}`}>
       <head>
-        {/* JSON-LD Structured Data */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        {/* Preconnect to external domains for performance */}
-        <link rel="preconnect" href="https://www.youtube.com" />
-        <link rel="preconnect" href="https://img.youtube.com" />
       </head>
-      <body className={`${satoshi.variable} ${fraunces.variable} font-sans`}>
+      <body>
         {/* Google Analytics */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-71HEG90NPH"
@@ -122,11 +111,7 @@ export default function RootLayout({
           `}
         </Script>
 
-        {/* Skip to main content link for accessibility */}
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-primary focus:text-white focus:rounded-lg focus:outline-none"
-        >
+        <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
         <MetaPixel />

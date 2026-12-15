@@ -5,9 +5,9 @@ import Script from 'next/script';
 import { usePathname } from 'next/navigation';
 
 // Meta Pixel, dormant until NEXT_PUBLIC_META_PIXEL_ID is set in Vercel env.
-// Fires PageView on load + App Router navigations, ViewContent on /audit,
-// and Contact on any mailto click (the book-a-call CTAs are mailto links,
-// which the pixel can't see without an explicit event).
+// Fires PageView on load + App Router navigations and Contact on any mailto
+// click. The setup form fires Lead itself once a lead has been handed over
+// (components/LeadForm.tsx).
 const PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID;
 
 declare global {
@@ -22,7 +22,6 @@ export default function MetaPixel() {
   useEffect(() => {
     if (!PIXEL_ID || !window.fbq) return;
     window.fbq('track', 'PageView');
-    if (pathname === '/audit') window.fbq('track', 'ViewContent', { content_name: 'review-audit' });
   }, [pathname]);
 
   useEffect(() => {

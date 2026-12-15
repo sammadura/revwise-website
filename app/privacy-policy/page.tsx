@@ -2,32 +2,33 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy | Revwise',
-  description: 'Revwise Privacy Policy - Learn how we collect, use, and protect your information',
+  title: 'Privacy Policy | RevWise',
+  description: 'RevWise Privacy Policy - Learn how we collect, use, and protect your information',
+  alternates: { canonical: '/privacy-policy' },
 };
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="min-h-screen bg-gray-light py-16">
-      <div className="container-custom">
-        <div className="max-w-4xl mx-auto bg-white rounded-lg shadow-lg p-8 md:p-12">
+    <div className="legal">
+      <div className="wrap">
+        <div>
           {/* Header */}
-          <div className="mb-8 pb-8 border-b border-gray-200">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">Privacy Policy</h1>
-            <p className="text-gray-medium">Last Updated: March 15, 2025</p>
+          <div className="mb-8 pb-8 border-b border-hairline">
+            <h1>Privacy Policy</h1>
+            <p className="text-ink-secondary">Last Updated: March 15, 2025</p>
           </div>
 
           {/* Content */}
-          <div className="prose prose-lg max-w-none">
+          <div className="prose max-w-none">
             {/* Important Notice */}
-            <div className="bg-primary/10 border-l-4 border-primary p-6 mb-8 rounded-r-lg">
-              <h2 className="text-xl font-bold mb-2 mt-0">IMPORTANT NOTICE REGARDING TEXT MESSAGING DATA</h2>
+            <div className="legal-notice">
+              <h2 className="legal-notice-h">IMPORTANT NOTICE REGARDING TEXT MESSAGING DATA</h2>
               <p className="mb-0">REVWISE LLC does not share customer opt-in information with affiliates or third parties, and all text messaging opt-in data is kept strictly confidential.</p>
             </div>
 
             {/* Section 1 */}
             <section className="mb-8">
-              <h2 className="text-2xl font-bold mb-4">1. Interpretation and Definitions</h2>
+              <h2 className="mb-4">1. Interpretation and Definitions</h2>
               <p>For the purposes of this Privacy Policy:</p>
               <ul>
                 <li><strong>Account:</strong> A unique account created for you to access our Service</li>
@@ -42,9 +43,9 @@ export default function PrivacyPolicyPage() {
 
             {/* Section 2 */}
             <section className="mb-8">
-              <h2 className="text-2xl font-bold mb-4">2. Information We Collect</h2>
+              <h2 className="mb-4">2. Information We Collect</h2>
 
-              <h3 className="text-xl font-semibold mb-3">Personal Information</h3>
+              <h3 className="mb-3">Personal Information</h3>
               <p>We may collect the following personal information:</p>
               <ul>
                 <li>Email address</li>
@@ -55,7 +56,7 @@ export default function PrivacyPolicyPage() {
                 <li>Text message opt-in records</li>
               </ul>
 
-              <h3 className="text-xl font-semibold mb-3 mt-6">Non-Personal Information</h3>
+              <h3 className="mb-3 mt-6">Non-Personal Information</h3>
               <ul>
                 <li>IP address</li>
                 <li>Browser type and version</li>
@@ -63,7 +64,7 @@ export default function PrivacyPolicyPage() {
                 <li>Cookies and tracking technologies</li>
               </ul>
 
-              <h3 className="text-xl font-semibold mb-3 mt-6">Customer Communication</h3>
+              <h3 className="mb-3 mt-6">Customer Communication</h3>
               <p>We collect information from:</p>
               <ul>
                 <li>Service requests and inquiries</li>
@@ -74,7 +75,7 @@ export default function PrivacyPolicyPage() {
 
             {/* Section 3 */}
             <section className="mb-8">
-              <h2 className="text-2xl font-bold mb-4">3. How We Use Your Information</h2>
+              <h2 className="mb-4">3. How We Use Your Information</h2>
               <p>We use collected information for the following purposes:</p>
               <ul>
                 <li>To provide and maintain our Service</li>
@@ -92,45 +93,45 @@ export default function PrivacyPolicyPage() {
 
             {/* Section 4 */}
             <section className="mb-8">
-              <h2 className="text-2xl font-bold mb-4">4. SMS Messaging & Compliance</h2>
+              <h2 className="mb-4">4. SMS Messaging & Compliance</h2>
 
-              <h3 className="text-xl font-semibold mb-3">Text Message Program Terms</h3>
+              <h3 className="mb-3">Text Message Program Terms</h3>
               <p>By opting in to receive text messages, you consent to receive automated appointment reminders, review requests, and service-related communications.</p>
 
-              <h3 className="text-xl font-semibold mb-3 mt-6">Opt-In & Consent (TCPA Compliance)</h3>
+              <h3 className="mb-3 mt-6">Opt-In & Consent (TCPA Compliance)</h3>
               <p>We collect explicit consent before sending any text messages. Your consent is documented and stored securely.</p>
 
-              <h3 className="text-xl font-semibold mb-3 mt-6">Opt-Out Instructions</h3>
+              <h3 className="mb-3 mt-6">Opt-Out Instructions</h3>
               <p>You may opt out at any time by replying <strong>STOP</strong> to any text message. You will receive a confirmation of your opt-out request.</p>
 
-              <h3 className="text-xl font-semibold mb-3 mt-6">Message Frequency & Content</h3>
+              <h3 className="mb-3 mt-6">Message Frequency & Content</h3>
               <p>Message frequency varies based on your service usage. Messages may include appointment confirmations, reminders, and review requests.</p>
 
-              <h3 className="text-xl font-semibold mb-3 mt-6">Help & Support</h3>
-              <p>For assistance, reply <strong>HELP</strong> or email us at <a href="mailto:sam@getrevwise.com" className="text-primary hover:text-blue-600">sam@getrevwise.com</a></p>
+              <h3 className="mb-3 mt-6">Help & Support</h3>
+              <p>For assistance, reply <strong>HELP</strong> or email us at <a href="mailto:sam@getrevwise.com">sam@getrevwise.com</a></p>
 
-              <h3 className="text-xl font-semibold mb-3 mt-6">Carrier Information</h3>
+              <h3 className="mb-3 mt-6">Carrier Information</h3>
               <p>Message and data rates may apply. Our service works with all major U.S. carriers.</p>
             </section>
 
             {/* Section 5 */}
             <section className="mb-8">
-              <h2 className="text-2xl font-bold mb-4">5. Information Sharing & Disclosure</h2>
+              <h2 className="mb-4">5. Information Sharing & Disclosure</h2>
               <p>We may share your information in the following situations:</p>
 
-              <h3 className="text-xl font-semibold mb-3 mt-4">Service Providers</h3>
+              <h3 className="mb-3 mt-4">Service Providers</h3>
               <p>We work with third-party service providers for payment processing, scheduling, and SMS delivery.</p>
 
-              <h3 className="text-xl font-semibold mb-3 mt-4">Legal Compliance</h3>
+              <h3 className="mb-3 mt-4">Legal Compliance</h3>
               <p>We may disclose information when required by law or to protect our rights.</p>
 
-              <h3 className="text-xl font-semibold mb-3 mt-4">Business Transfers</h3>
+              <h3 className="mb-3 mt-4">Business Transfers</h3>
               <p>If we are involved in a merger or acquisition, your information may be transferred.</p>
             </section>
 
             {/* Section 6 */}
             <section className="mb-8">
-              <h2 className="text-2xl font-bold mb-4">6. Data Security</h2>
+              <h2 className="mb-4">6. Data Security</h2>
               <p>We implement security measures including:</p>
               <ul>
                 <li>Encryption of data in transit and at rest</li>
@@ -144,7 +145,7 @@ export default function PrivacyPolicyPage() {
 
             {/* Section 7 */}
             <section className="mb-8">
-              <h2 className="text-2xl font-bold mb-4">7. Cookies & Tracking Technologies</h2>
+              <h2 className="mb-4">7. Cookies & Tracking Technologies</h2>
               <p>We use cookies and similar tracking technologies for:</p>
               <ul>
                 <li>Analytics and usage patterns</li>
@@ -156,7 +157,7 @@ export default function PrivacyPolicyPage() {
 
             {/* Section 8 */}
             <section className="mb-8">
-              <h2 className="text-2xl font-bold mb-4">8. Your Rights & Choices</h2>
+              <h2 className="mb-4">8. Your Rights & Choices</h2>
               <p>You have the right to:</p>
               <ul>
                 <li>Access your personal data</li>
@@ -170,30 +171,30 @@ export default function PrivacyPolicyPage() {
 
             {/* Section 9 */}
             <section className="mb-8">
-              <h2 className="text-2xl font-bold mb-4">9. Third-Party Links</h2>
+              <h2 className="mb-4">9. Third-Party Links</h2>
               <p>Our Service may contain links to third-party websites. We are not responsible for the privacy practices of these external sites.</p>
             </section>
 
             {/* Section 10 */}
             <section className="mb-8">
-              <h2 className="text-2xl font-bold mb-4">10. Changes to This Privacy Policy</h2>
+              <h2 className="mb-4">10. Changes to This Privacy Policy</h2>
               <p>We may update this Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the "Last Updated" date.</p>
             </section>
 
             {/* Contact */}
             <section className="mb-8">
-              <h2 className="text-2xl font-bold mb-4">11. Contact Information</h2>
+              <h2 className="mb-4">11. Contact Information</h2>
               <p>If you have questions about this Privacy Policy, please contact us:</p>
               <ul className="list-none pl-0">
-                <li><strong>Email:</strong> <a href="mailto:sam@getrevwise.com" className="text-primary hover:text-blue-600">sam@getrevwise.com</a></li>
-                <li><strong>Website:</strong> <a href="https://www.getrevwise.com" className="text-primary hover:text-blue-600">www.getrevwise.com</a></li>
+                <li><strong>Email:</strong> <a href="mailto:sam@getrevwise.com">sam@getrevwise.com</a></li>
+                <li><strong>Website:</strong> <a href="https://www.getrevwise.com">www.getrevwise.com</a></li>
               </ul>
             </section>
           </div>
 
           {/* Back to Home */}
-          <div className="mt-12 pt-8 border-t border-gray-200 text-center">
-            <Link href="/" className="text-primary hover:text-blue-600 font-semibold">
+          <div className="mt-12 pt-8 border-t border-hairline">
+            <Link href="/" className="text-link">
               ← Back to Home
             </Link>
           </div>

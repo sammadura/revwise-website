@@ -1,127 +1,33 @@
-'use client';
-
-import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { motion, AnimatePresence } from 'framer-motion';
-import Button from '../ui/Button';
-import Logo from '../ui/Logo';
-import { CTA_LABEL, SIGNUP_URL } from '@/lib/offer';
+import { PHONE_DISPLAY, PHONE_TEL } from '@/lib/offer';
 
+// One row at every width: the name, three places on the page, the phone number and the
+// booking button. Narrower screens drop the three links, and a phone-sized screen shows the
+// number as a tap-to-call square, so the bar never wraps.
 export default function Header() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const navItems = [
-    { label: 'Home', href: '/' },
-    { label: 'How It Works', href: '/#how-it-works' },
-    { label: 'Results', href: '/#results' },
-    { label: 'Pricing', href: '/pricing' },
-    { label: 'Free Audit', href: '/audit' },
-  ];
-
   return (
-    <header
-      className={`sticky top-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'bg-cream/95 backdrop-blur-md shadow-lg shadow-dark/5 border-b border-transparent'
-          : 'bg-cream/90 backdrop-blur-sm border-b border-gray-border'
-      }`}
-    >
-      <nav className="container-custom">
-        <div className={`flex items-center justify-between transition-all duration-300 ${scrolled ? 'h-16' : 'h-20'}`}>
-          {/* Logo */}
-          <Link href="/" className="flex items-center" aria-label="RevWise home">
-            <Logo
-              markClassName={`w-auto transition-all duration-300 ${scrolled ? 'h-8' : 'h-10'}`}
-              textClassName={`transition-all duration-300 ${scrolled ? 'text-xl' : 'text-2xl'}`}
-            />
+    <header className="top">
+      <div className="wrap top-row">
+        <Link className="mark" href="/" aria-label="RevWise home">
+          RevWise
+        </Link>
+        <nav className="site-nav" aria-label="On this page">
+          <Link href="/#how-it-works">How it works</Link>
+          <Link href="/#results">Results</Link>
+          <Link href="/#pricing">Pricing</Link>
+        </nav>
+        <div className="top-actions">
+          <a href={`tel:${PHONE_TEL}`} className="nav-phone" aria-label={`Call or text ${PHONE_DISPLAY}`}>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="square" aria-hidden="true">
+              <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" />
+            </svg>
+            <span className="num">{PHONE_DISPLAY}</span>
+          </a>
+          <Link className="btn btn-sm" href="/book">
+            Book 10-min setup
           </Link>
-
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
-            <ul className="flex items-center space-x-8">
-              {navItems.map((item) => (
-                <li key={item.label}>
-                  <Link
-                    href={item.href}
-                    className="text-dark hover:text-primary transition-colors font-medium"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <Button href={SIGNUP_URL} variant="primary">
-              {CTA_LABEL}
-            </Button>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            className="md:hidden p-2"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={mobileMenuOpen}
-            aria-controls="mobile-menu"
-          >
-            {mobileMenuOpen ? (
-              <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            ) : (
-              <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-              </svg>
-            )}
-          </button>
         </div>
-
-        {/* Mobile Menu - Animated */}
-        <AnimatePresence>
-          {mobileMenuOpen && (
-            <motion.div
-              id="mobile-menu"
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: 'auto', opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.25, ease: 'easeInOut' }}
-              className="md:hidden overflow-hidden border-t border-gray-border"
-            >
-              <ul className="space-y-4 py-4">
-                {navItems.map((item, i) => (
-                  <motion.li
-                    key={item.label}
-                    initial={{ opacity: 0, x: -12 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: i * 0.05 }}
-                  >
-                    <Link
-                      href={item.href}
-                      className="block text-dark hover:text-primary transition-colors font-medium"
-                      onClick={() => setMobileMenuOpen(false)}
-                    >
-                      {item.label}
-                    </Link>
-                  </motion.li>
-                ))}
-              </ul>
-              <div className="pb-4 pt-2 border-t border-gray-border">
-                <Button href={SIGNUP_URL} variant="primary" className="w-full justify-center">
-                  {CTA_LABEL}
-                </Button>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </nav>
+      </div>
     </header>
   );
 }
