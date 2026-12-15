@@ -7,7 +7,7 @@ The site was reset on 2026-12-14 to one page plus a booking page. The plan, the 
 look are decided in Sam's vault, not here. Read these before changing copy or design:
 
 - `REVWISE LLC/Focus Plan.md` section 5A: the homepage spec (7 sections, about 1,000 words).
-- `REVWISE LLC/Design.md`: colors, the four type sizes, layout rules, the pre-ship checklist.
+- `Design.md` (vault root): colors, the four type sizes, layout rules, the pre-ship checklist.
 - `Voice.md` and `REVWISE LLC/RevWise/marketing/revwise-voice.md`: plain English, Sam's first
   person ("I", never "we") on every line of the homepage, no em dashes (use ` - `).
 - `REVWISE LLC/RevWise/marketing/proof-bank.md`: what proof may be shown and how.
