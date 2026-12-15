@@ -217,7 +217,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 7. Sam, five questions */}
+      {/* 7. The founder, five questions */}
       <section className="band founder">
         <div className="wrap founder-grid">
           <Image
@@ -228,10 +228,15 @@ export default function Home() {
             height={640}
             sizes="(max-width: 700px) 112px, 176px"
           />
-          <p>
-            <span className="founder-hi">Hi, I&apos;m Sam Madura.</span> I run RevWise out of New York and personally
-            set up every shop. Call or text me directly at <Phone /> or <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
-          </p>
+          <div className="founder-copy">
+            <p className="meta">Founder</p>
+            <h2 className="founder-name">Sam Madura</h2>
+            <p>
+              I started RevWise to get independent flower shops more Google reviews from the customers they already
+              have. RevWise is based in New York. Reach me directly at <Phone /> or{' '}
+              <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
+            </p>
+          </div>
         </div>
       </section>
 

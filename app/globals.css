@@ -868,20 +868,14 @@ a:hover {
   object-fit: cover;
 }
 
-.founder-grid p {
+.founder-copy p:not(.meta) {
   margin: 0;
   max-width: 58ch;
   color: var(--ink-2);
 }
 
-.founder-hi {
-  display: block;
-  margin-bottom: 8px;
-  font-size: var(--t-h2);
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  color: var(--ink);
+.founder-name {
+  margin: 6px 0 8px;
 }
 
 .founder-grid a {
