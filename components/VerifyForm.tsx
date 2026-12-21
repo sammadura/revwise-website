@@ -100,11 +100,12 @@ export default function VerifyForm({
       <div className="lead-done verify-done" role="status">
         <p className="verify-status">
           <span className="verify-dot" aria-hidden="true" />
-          Submitted to phone carriers
+          Details received
         </p>
-        <h2>All set - your details are with the carriers</h2>
+        <h2>All set - we have your shop&apos;s details</h2>
         <p className="lede">
-          Carrier approval for {shopName} usually takes 3 to 7 business days.
+          We are registering {shopName} with the phone carriers now. Approval usually takes 3 to 7
+          business days.
           {submittedTrack === 'sole_proprietor'
             ? ' Watch for a quick confirmation text from Twilio on your cell and reply YES so they can finish verifying your number.'
             : ` Nothing else is needed from you. I will let you know as soon as your local${areaCode ? ` ${areaCode}` : ''} number is live.`}
@@ -233,8 +234,8 @@ export default function VerifyForm({
       <div className="verify-trust">
         <p className="meta">How your info is handled</p>
         <p>
-          Sent straight to our phone carrier partner (Twilio) over encrypted HTTPS to register your shop&apos;s
-          number. RevWise does not store your EIN.
+          Sent over encrypted HTTPS for carrier registration with our partner (Twilio). Your EIN is
+          deleted from RevWise as soon as your carrier registration is submitted.
         </p>
       </div>
 
