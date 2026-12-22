@@ -15,7 +15,7 @@ export default function TermsAndConditionsPage() {
           {/* Header */}
           <div className="mb-8 pb-8 border-b border-hairline">
             <h1>Terms and Conditions</h1>
-            <p className="text-ink-secondary">Last Updated: December 14, 2026</p>
+            <p className="text-ink-secondary">Last Updated: December 22, 2026</p>
           </div>
 
           {/* Content */}
@@ -112,7 +112,7 @@ export default function TermsAndConditionsPage() {
               <p>If we change the price of the Service, we will tell you at least 60 days ahead. You may cancel at any time before a new price takes effect. Founding shops already on the $15 / 60-day terms keep those terms.</p>
 
               <h3 className="mb-3 mt-6">Refunds</h3>
-              <p>If your shop receives no new Google reviews during its first paid month, we refund that month. Other refund requests are handled on a case-by-case basis. Please contact us at <a href="mailto:sam@getrevwise.com">sam@getrevwise.com</a> to discuss refund requests.</p>
+              <p>If you are unsatisfied with RevWise for any reason within your first 60 days of service, text us at <a href="tel:+17736976333">773-697-6333</a> or email <a href="mailto:sam@getrevwise.com">sam@getrevwise.com</a> and we will refund everything you have paid in full, no questions asked. After 60 days, your subscription continues month-to-month and you can cancel anytime; other refund requests are handled on a case-by-case basis.</p>
             </section>
 
             {/* Section 7 */}
