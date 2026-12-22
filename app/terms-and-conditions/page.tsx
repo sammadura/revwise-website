@@ -112,7 +112,7 @@ export default function TermsAndConditionsPage() {
               <p>If we change the price of the Service, we will tell you at least 60 days ahead. You may cancel at any time before a new price takes effect. Founding shops already on the $15 / 60-day terms keep those terms.</p>
 
               <h3 className="mb-3 mt-6">Refunds</h3>
-              <p>If you are unsatisfied with RevWise for any reason within your first 60 days of service, text us at <a href="tel:+17736976333">773-697-6333</a> or email <a href="mailto:sam@getrevwise.com">sam@getrevwise.com</a> and we will refund everything you have paid in full, no questions asked. After 60 days, your subscription continues month-to-month and you can cancel anytime; other refund requests are handled on a case-by-case basis.</p>
+              <p>If you are unsatisfied with RevWise for any reason within your first 90 days of service, text us at <a href="tel:+17736976333">773-697-6333</a> or email <a href="mailto:sam@getrevwise.com">sam@getrevwise.com</a> and we will refund everything you have paid in full, no questions asked. After 90 days, your subscription continues month-to-month and you can cancel anytime; other refund requests are handled on a case-by-case basis.</p>
             </section>
 
             {/* Section 7 */}

@@ -15,7 +15,7 @@ export const PRICE_TERMS = [
 ] as const;
 
 export const GUARANTEE =
-  "60-day satisfaction guarantee: if you're unhappy for any reason in your first 60 days, text me and I refund everything you've paid.";
+  "90-day satisfaction guarantee: if you're unhappy for any reason in your first 90 days, text me and I refund everything you've paid.";
 
 // The one competitor line on the site. Contract facts only, never a quality comparison.
 // Sources, read December 14, 2026:
