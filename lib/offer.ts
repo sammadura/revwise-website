@@ -15,7 +15,7 @@ export const PRICE_TERMS = [
 ] as const;
 
 export const GUARANTEE =
-  "1-year satisfaction guarantee: if you're unhappy for any reason in your first year, text me and I refund everything you've paid.";
+  "The Perennial Promise: if you're unhappy for any reason in your first year, text me and I refund everything you've paid.";
 
 // The one competitor line on the site. Contract facts only, never a quality comparison.
 // Sources, read December 14, 2026:
